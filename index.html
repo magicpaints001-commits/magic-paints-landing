@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paint Store in Sehore | Magic Paints</title>
+
+<style>
+body { margin:0; font-family:Arial; }
+
+/* HERO */
+.hero { padding:40px; text-align:center; background:#f3f4f6; }
+.cta-btn { padding:12px 20px; margin:10px; background:#2563eb; color:#fff; text-decoration:none; border-radius:5px; display:inline-block; }
+
+/* FORM */
+form { max-width:400px; margin:auto; }
+input, select, textarea {
+width:100%; padding:10px; margin:8px 0; border:1px solid #ccc;
+}
+button { background:#16a34a; color:white; padding:12px; border:none; width:100%; }
+
+/* WHATSAPP FLOAT */
+.whatsapp {
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:15px;
+border-radius:50%;
+font-size:20px;
+text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+<h1>Paint Store in Sehore</h1>
+<p>Decorative | Industrial | Automotive | Wood Paints</p>
+
+<a href="tel:+91XXXXXXXXXX" class="cta-btn">Call Now</a>
+<a href="#form" class="cta-btn">Get Quote</a>
+</section>
+
+<section id="form">
+<h2 style="text-align:center;">Get Best Paint Price Now</h2>
+
+<form id="leadForm">
+<input name="name" placeholder="Name" required>
+<input name="phone" placeholder="Phone Number" required>
+
+<select name="requirement">
+<option>Decorative</option>
+<option>Industrial</option>
+<option>Automotive</option>
+<option>Wood</option>
+</select>
+
+<input name="city" placeholder="City">
+<textarea name="message" placeholder="Message"></textarea>
+
+<button type="submit">Submit</button>
+</form>
+
+<p id="msg" style="text-align:center;"></p>
+</section>
+
+<!-- WHATSAPP BUTTON -->
+<a class="whatsapp" href="https://wa.me/91XXXXXXXXXX" target="_blank">💬</a>
+
+<script>
+const scriptURL = "PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE";
+
+document.getElementById("leadForm").addEventListener("submit", e => {
+e.preventDefault();
+
+fetch(scriptURL, {
+method: "POST",
+body: new FormData(e.target)
+})
+.then(response => {
+document.getElementById("msg").innerText = "Form submitted successfully!";
+e.target.reset();
+})
+.catch(error => {
+document.getElementById("msg").innerText = "Error! Try again.";
+});
+});
+</script>
+
+</body>
+</html>
